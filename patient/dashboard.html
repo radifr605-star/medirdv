@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace - MediRDV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 380'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%232563eb;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2310b981;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='280' y='240' font-family='Arial, sans-serif' font-size='140' font-weight='800' fill='url(%23grad1)' letter-spacing='-3'%3E%3Ctspan%3EMedi%3C/tspan%3E%3Ctspan fill='%232563eb'%3ERdv%3C/tspan%3E%3C/text%3E%3C/svg%3E" alt="MediRDV">
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="recherche.html" class="nav-item">
+                <i class="fas fa-search"></i>
+                <span>Trouver un médecin</span>
+            </a>
+            <a href="rendez-vous.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Mes rendez-vous</span>
+            </a>
+            <a href="profil.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Mon profil</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                <span class="badge">3</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="topbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher un médecin, spécialité...">
+            </div>
+
+            <div class="topbar-actions">
+                <button class="topbar-btn" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=Patient&background=2563eb&color=fff" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Chargement...</span>
+                        <span class="user-role">Patient</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Bonjour <span id="userFirstName">Patient</span> 👋</h1>
+                    <p>Bienvenue sur votre espace personnel MediRDV</p>
+                </div>
+                <a href="recherche.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Prendre rendez-vous
+                </a>
+            </section>
+
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card stat-primary">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="nextAppointmentCount">0</h3>
+                        <p>Prochain RDV</p>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-success">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedCount">0</h3>
+                        <p>Consultations</p>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingCount">0</h3>
+                        <p>En attente</p>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-info">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="doctorsCount">0</h3>
+                        <p>Médecins consultés</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Grid -->
+            <div class="dashboard-grid">
+                <!-- Upcoming Appointments -->
+                <section class="dashboard-card upcoming-card">
+                    <div class="card-header">
+                        <h2>
+                            <i class="fas fa-calendar-alt"></i>
+                            Prochains rendez-vous
+                        </h2>
+                        <a href="rendez-vous.html" class="link-btn">Voir tout</a>
+                    </div>
+                    <div class="card-content" id="upcomingAppointments">
+                        <!-- Appointments will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-times"></i>
+                            <p>Aucun rendez-vous à venir</p>
+                            <a href="recherche.html" class="btn btn-outline">Prendre rendez-vous</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="dashboard-card">
+                    <div class="card-header">
+                        <h2>
+                            <i class="fas fa-bolt"></i>
+                            Actions rapides
+                        </h2>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="recherche.html" class="quick-action-btn">
+                            <i class="fas fa-search"></i>
+                            <span>Rechercher</span>
+                        </a>
+                        <a href="recherche.html?specialite=generaliste" class="quick-action-btn">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Généraliste</span>
+                        </a>
+                        <a href="recherche.html?specialite=dentiste" class="quick-action-btn">
+                            <i class="fas fa-tooth"></i>
+                            <span>Dentiste</span>
+                        </a>
+                        <a href="recherche.html?specialite=cardiologue" class="quick-action-btn">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Cardiologue</span>
+                        </a>
+                        <a href="recherche.html?specialite=dermatologue" class="quick-action-btn">
+                            <i class="fas fa-hand-holding-medical"></i>
+                            <span>Dermatologue</span>
+                        </a>
+                        <a href="recherche.html" class="quick-action-btn">
+                            <i class="fas fa-plus"></i>
+                            <span>Plus</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recent Activity -->
+            <section class="dashboard-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-history"></i>
+                        Activité récente
+                    </h2>
+                </div>
+                <div class="activity-list" id="recentActivity">
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <p>Aucune activité récente</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Tips -->
+            <section class="dashboard-card tips-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-lightbulb"></i>
+                        Conseils santé
+                    </h2>
+                </div>
+                <div class="tips-content">
+                    <div class="tip-item">
+                        <i class="fas fa-water"></i>
+                        <div>
+                            <h4>Hydratation</h4>
+                            <p>Buvez au moins 1.5L d'eau par jour</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fas fa-running"></i>
+                        <div>
+                            <h4>Activité physique</h4>
+                            <p>30 minutes d'exercice quotidien recommandées</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fas fa-moon"></i>
+                        <div>
+                            <h4>Sommeil</h4>
+                            <p>Dormez 7-8 heures par nuit</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button class="close-panel" id="closeNotifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item unread">
+                <i class="fas fa-calendar-check"></i>
+                <div>
+                    <h4>Rendez-vous confirmé</h4>
+                    <p>Votre RDV avec Dr. Martin demain à 10h</p>
+                    <span class="time">Il y a 2h</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <i class="fas fa-bell"></i>
+                <div>
+                    <h4>Rappel</h4>
+                    <p>N'oubliez pas votre consultation cette semaine</p>
+                    <span class="time">Il y a 1 jour</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediRDV - Prise de Rendez-vous Médicaux</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 380'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%232563eb;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2310b981;stop-opacity:1' /%3E%3C/linearGradient%3E%3ClinearGradient id='metalGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23333333;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23555555;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23222222;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(30,60)'%3E%3Cpath d='M 50,120 Q 50,70 75,50 Q 95,35 115,50 Q 140,70 140,120' fill='none' stroke='%23222222' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='50' cy='120' rx='18' ry='22' fill='%23333333' stroke='%23111111' stroke-width='3'/%3E%3Cellipse cx='140' cy='120' rx='18' ry='22' fill='%23333333' stroke='%23111111' stroke-width='3'/%3E%3Cellipse cx='50' cy='120' rx='12' ry='15' fill='%23444444'/%3E%3Cellipse cx='140' cy='120' rx='12' ry='15' fill='%23444444'/%3E%3Cpath d='M 50,142 Q 60,200 95,245' fill='none' stroke='%23222222' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M 140,142 Q 130,200 95,245' fill='none' stroke='%23222222' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M 50,142 Q 60,200 95,245' fill='none' stroke='%23444444' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M 140,142 Q 130,200 95,245' fill='none' stroke='%23444444' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='95' cy='255' r='28' fill='%23222222' stroke='%23111111' stroke-width='3'/%3E%3Ccircle cx='95' cy='255' r='22' fill='%23333333'/%3E%3Ccircle cx='95' cy='255' r='16' fill='%23444444'/%3E%3Ccircle cx='95' cy='255' r='10' fill='%23555555'/%3E%3Ccircle cx='92' cy='252' r='3' fill='%23888888' opacity='0.6'/%3E%3C/g%3E%3Ctext x='280' y='240' font-family='Poppins, Montserrat, Arial, sans-serif' font-size='140' font-weight='800' fill='url(%23grad1)' letter-spacing='-3'%3E%3Ctspan%3EMedi%3C/tspan%3E%3Ctspan fill='%232563eb' font-weight='700'%3ERdv%3C/tspan%3E%3C/text%3E%3Cpath d='M280,260 Q380,260 380,260' stroke='%2310b981' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="MediRDV Logo">
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                <li><a href="#comment-ca-marche">Comment ça marche</a></li>
+                <li><a href="login.html" class="btn btn-outline">Connexion</a></li>
+                <li><a href="register.html" class="btn btn-primary">Inscription</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    NOUS SOMMES LÀ POUR VOUS
+                    <span class="highlight">AIDER !</span>
+                </h1>
+                <p style="font-size: 1.3rem; color: var(--dark); font-weight: 500; margin-bottom: 0.5rem;">
+                    OBTENEZ UN
+                </p>
+                <p style="font-size: 1.8rem; color: var(--secondary); font-weight: 700; margin-bottom: 2rem;">
+                    RENDEZ-VOUS <span class="highlight-green">RAPIDEMENT</span><br>
+                    <span class="highlight-green">EN LIGNE</span>
+                    <i class="fas fa-hand-pointer" style="font-size: 2rem; margin-left: 0.5rem;"></i>
+                </p>
+                <div class="hero-buttons">
+                    <a href="register.html?role=patient" class="btn btn-success btn-large">
+                        <i class="fas fa-calendar-check"></i> Prendre rendez-vous
+                    </a>
+                    <a href="register.html?role=medecin" class="btn btn-white btn-large">
+                        <i class="fas fa-user-md"></i> Espace médecin
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=700&fit=crop" alt="Médecin professionnel souriant">
+                
+                <div class="floating-icon icon-calendar">
+                    <i class="fas fa-calendar-check" style="color: var(--secondary); font-size: 1.5rem;"></i>
+                </div>
+                
+                <div class="floating-icon icon-heart">
+                    <i class="fas fa-heartbeat" style="color: var(--danger); font-size: 1.5rem;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="fonctionnalites">
+        <h2 class="section-title">Pourquoi choisir MediRDV ?</h2>
+        <p class="section-subtitle">Une solution complète pour patients et professionnels de santé</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Recherche Facile</h3>
+                <p>Trouvez rapidement un médecin par spécialité, localisation ou disponibilité.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Réservation Instantanée</h3>
+                <p>Réservez votre rendez-vous en temps réel selon les disponibilités du praticien.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Rappels Automatiques</h3>
+                <p>Recevez des notifications avant vos consultations pour ne jamais oublier.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Historique Complet</h3>
+                <p>Consultez l'historique de tous vos rendez-vous passés et à venir.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>100% Mobile</h3>
+                <p>Accédez à la plateforme depuis n'importe quel appareil, partout.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Sécurisé</h3>
+                <p>Vos données personnelles et médicales sont protégées et confidentielles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="comment-ca-marche">
+        <h2 class="section-title">Comment ça marche ?</h2>
+        <p class="section-subtitle">Trois étapes simples pour prendre rendez-vous</p>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Créez votre compte</h3>
+                <p>Inscrivez-vous gratuitement en quelques secondes en tant que patient ou médecin.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Trouvez votre médecin</h3>
+                <p>Recherchez parmi nos praticiens selon vos besoins et consultez leurs disponibilités.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Réservez en ligne</h3>
+                <p>Sélectionnez le créneau qui vous convient et confirmez votre rendez-vous instantanément.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Prêt à simplifier vos rendez-vous médicaux ?</h2>
+        <p>Rejoignez des milliers d'utilisateurs qui font confiance à MediRDV</p>
+        <a href="register.html" class="btn btn-white btn-large">
+            Commencer maintenant <i class="fas fa-arrow-right"></i>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 380'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%232563eb;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2310b981;stop-opacity:1' /%3E%3C/linearGradient%3E%3ClinearGradient id='metalGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23333333;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23555555;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23222222;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(30,60)'%3E%3Cpath d='M 50,120 Q 50,70 75,50 Q 95,35 115,50 Q 140,70 140,120' fill='none' stroke='%23222222' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='50' cy='120' rx='18' ry='22' fill='%23333333' stroke='%23111111' stroke-width='3'/%3E%3Cellipse cx='140' cy='120' rx='18' ry='22' fill='%23333333' stroke='%23111111' stroke-width='3'/%3E%3Cellipse cx='50' cy='120' rx='12' ry='15' fill='%23444444'/%3E%3Cellipse cx='140' cy='120' rx='12' ry='15' fill='%23444444'/%3E%3Cpath d='M 50,142 Q 60,200 95,245' fill='none' stroke='%23222222' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M 140,142 Q 130,200 95,245' fill='none' stroke='%23222222' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M 50,142 Q 60,200 95,245' fill='none' stroke='%23444444' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M 140,142 Q 130,200 95,245' fill='none' stroke='%23444444' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='95' cy='255' r='28' fill='%23222222' stroke='%23111111' stroke-width='3'/%3E%3Ccircle cx='95' cy='255' r='22' fill='%23333333'/%3E%3Ccircle cx='95' cy='255' r='16' fill='%23444444'/%3E%3Ccircle cx='95' cy='255' r='10' fill='%23555555'/%3E%3Ccircle cx='92' cy='252' r='3' fill='%23888888' opacity='0.6'/%3E%3C/g%3E%3Ctext x='280' y='240' font-family='Poppins, Montserrat, Arial, sans-serif' font-size='140' font-weight='800' fill='url(%23grad1)' letter-spacing='-3'%3E%3Ctspan%3EMedi%3C/tspan%3E%3Ctspan fill='%232563eb' font-weight='700'%3ERdv%3C/tspan%3E%3C/text%3E%3Cpath d='M280,260 Q380,260 380,260' stroke='%2310b981' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="MediRDV Logo" style="height: 35px; margin-bottom: 1rem;">
+                </div>
+                <p>La solution moderne pour gérer vos rendez-vous médicaux en toute simplicité.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                    <li><a href="login.html">Connexion</a></li>
+                    <li><a href="register.html">Inscription</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Centre d'aide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Nous contacter</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Nous Suivre</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 MediRDV. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environnement / secrets (au cas où un back-end est ajouté)
+.env
+.env.*
+!.env.example
+node_modules/

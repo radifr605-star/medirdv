@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - MediRDV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Simple -->
+    <header class="auth-header">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 380'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%232563eb;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2310b981;stop-opacity:1' /%3E%3C/linearGradient%3E%3ClinearGradient id='metalGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23333333;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23555555;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23222222;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(30,60)'%3E%3Cpath d='M 50,120 Q 50,70 75,50 Q 95,35 115,50 Q 140,70 140,120' fill='none' stroke='%23222222' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='50' cy='120' rx='18' ry='22' fill='%23333333' stroke='%23111111' stroke-width='3'/%3E%3Cellipse cx='140' cy='120' rx='18' ry='22' fill='%23333333' stroke='%23111111' stroke-width='3'/%3E%3Cellipse cx='50' cy='120' rx='12' ry='15' fill='%23444444'/%3E%3Cellipse cx='140' cy='120' rx='12' ry='15' fill='%23444444'/%3E%3Cpath d='M 50,142 Q 60,200 95,245' fill='none' stroke='%23222222' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M 140,142 Q 130,200 95,245' fill='none' stroke='%23222222' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M 50,142 Q 60,200 95,245' fill='none' stroke='%23444444' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M 140,142 Q 130,200 95,245' fill='none' stroke='%23444444' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='95' cy='255' r='28' fill='%23222222' stroke='%23111111' stroke-width='3'/%3E%3Ccircle cx='95' cy='255' r='22' fill='%23333333'/%3E%3Ccircle cx='95' cy='255' r='16' fill='%23444444'/%3E%3Ccircle cx='95' cy='255' r='10' fill='%23555555'/%3E%3Ccircle cx='92' cy='252' r='3' fill='%23888888' opacity='0.6'/%3E%3C/g%3E%3Ctext x='280' y='240' font-family='Poppins, Montserrat, Arial, sans-serif' font-size='140' font-weight='800' fill='url(%23grad1)' letter-spacing='-3'%3E%3Ctspan%3EMedi%3C/tspan%3E%3Ctspan fill='%232563eb' font-weight='700'%3ERdv%3C/tspan%3E%3C/text%3E%3Cpath d='M280,260 Q380,260 380,260' stroke='%2310b981' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="MediRDV Logo">
+                </a>
+            </div>
+            <a href="index.html" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+        </nav>
+    </header>
+
+    <!-- Login Container -->
+    <div class="auth-container">
+        <div class="auth-background"></div>
+        
+        <div class="auth-content">
+            <div class="auth-box">
+                <!-- Header -->
+                <div class="auth-box-header">
+                    <h1>Bienvenue !</h1>
+                    <p>Connectez-vous pour accéder à votre espace</p>
+                </div>
+
+                <!-- Alert Messages -->
+                <div id="alertMessage" class="alert" style="display: none;"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="votremail@exemple.com"
+                            required
+                        >
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Mot de passe
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Votre mot de passe"
+                                required
+                            >
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span>Se souvenir de moi</span>
+                        </label>
+                        <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>OU</span>
+                </div>
+
+                <!-- Social Login (Optional) -->
+                <div class="social-login">
+                    <button class="btn-social btn-google">
+                        <i class="fab fa-google"></i> Continuer avec Google
+                    </button>
+                    <button class="btn-social btn-facebook">
+                        <i class="fab fa-facebook-f"></i> Continuer avec Facebook
+                    </button>
+                </div>
+
+                <!-- Register Link -->
+                <div class="auth-footer">
+                    <p>Vous n'avez pas de compte ? 
+                        <a href="register.html">Créer un compte</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Espace Médecin</h3>
+                    <p>Gérez votre agenda et vos patients</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Espace Patient</h3>
+                    <p>Prenez rendez-vous facilement</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
